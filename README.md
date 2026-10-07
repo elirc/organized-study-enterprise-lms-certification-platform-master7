@@ -47,6 +47,8 @@ Start here:
 
 `npm run verify` passes. It runs Prisma schema validation, TypeScript build mode, Vitest tests, and production builds.
 
+> **Review note (2026-10-06).** A static review did not re-run `npm run verify` (nothing was installed or run). It did count **18** Vitest cases (domain 4, policies 4, API 10). It also found that the API still keeps all state in memory (`apps/api/src/store.ts`); Prisma is only validated. The code walkthroughs were expanded with line-cited findings. The most important is that `GET /me/dashboard` returns unscoped audit logs to non-learner roles. See the findings index in `docs/code-walkthroughs/README.md`.
+
 The current feature trail is complete through feature `07`. The next recommended slice is `08 - Assignment Rubrics`, followed by richer grading workflows.
 
 After the high-reasoning remediation pass, the next recommended product slice is still assignment rubrics, but the next recommended platform slice is Prisma-backed repositories with real migration discipline.
